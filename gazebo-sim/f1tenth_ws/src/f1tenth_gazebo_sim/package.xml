@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>f1tenth_gazebo_sim</name>
+  <version>0.1.0</version>
+  <description>
+    F1TENTH Gazebo simulation with camera support for Formula-Tron capstone project.
+    Provides a ROS 2 Foxy compatible simulation environment with:
+    - Camera sensor publishing to /front_camera/image_raw
+    - Ackermann drive accepting commands on /drive
+    - Vision-based lane following with PD control
+  </description>
+  
+  <maintainer email="formulatron@mcmaster.ca">Formula-Tron Team</maintainer>
+  <license>MIT</license>
+
+  <author>Hussein Al Rafea</author>
+  <author>Mathew Nacev</author>
+  <author>Yusuf Nawara</author>
+  <author>David Roberts</author>
+  <author>Yash Patel</author>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- ROS 2 Core (Python) -->
+  <depend>rclpy</depend>
+  <depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend>
+  
+  <!-- Ackermann Messages -->
+  <depend>ackermann_msgs</depend>
+  
+  <!-- Robot Description -->
+  <depend>robot_state_publisher</depend>
+  <depend>joint_state_publisher</depend>
+  <depend>xacro</depend>
+  
+  <!-- Gazebo Integration -->
+  <depend>gazebo_ros</depend>
+  <depend>gazebo_ros_pkgs</depend>
+  
+  <!-- Vision -->
+  <depend>cv_bridge</depend>
+  
+  <!-- Transforms -->
+  <depend>tf2_ros</depend>
+
+  <!-- Launch -->
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+    <gazebo_ros gazebo_media_path="${prefix}/worlds"/>
+  </export>
+</package>
+

@@ -1,0 +1,2754 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="oval_track">
+    <physics type="ode">
+      <real_time_update_rate>1000.0</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <scene>
+      <ambient>0.9 0.9 0.9 1</ambient>
+      <background>0.5 0.7 0.9 1</background>
+      <shadows>false</shadows>
+    </scene>
+    <light name="sun" type="directional">
+      <pose>0 0 30 0 0 0</pose>
+      <diffuse>1 1 1 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <direction>0 0 -1</direction>
+    </light>
+    
+    <model name="ground">
+      <static>true</static>
+      <link name="link">
+        <collision name="c"><geometry><plane><normal>0 0 1</normal><size>50 50</size></plane></geometry></collision>
+        <visual name="v">
+          <geometry><plane><normal>0 0 1</normal><size>50 50</size></plane></geometry>
+          <material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="track_surface_main">
+      <static>true</static>
+      <pose>0 0 0.005 0 0 0</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>10.0 5.2 0.01</size></box></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>10.0 5.2 0.01</size></box></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>100</mu2></ode></friction></surface>
+        </collision>
+      </link>
+    </model>
+
+    <model name="track_surface_left">
+      <static>true</static>
+      <pose>-5.0 0 0.005 0 0 0</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><cylinder><radius>2.6</radius><length>0.01</length></cylinder></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><cylinder><radius>2.6</radius><length>0.01</length></cylinder></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>100</mu2></ode></friction></surface>
+        </collision>
+      </link>
+    </model>
+
+    <model name="track_surface_right">
+      <static>true</static>
+      <pose>5.0 0 0.005 0 0 0</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><cylinder><radius>2.6</radius><length>0.01</length></cylinder></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><cylinder><radius>2.6</radius><length>0.01</length></cylinder></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>100</mu2></ode></friction></surface>
+        </collision>
+      </link>
+    </model>
+
+    <model name="line_top_outer">
+      <static>true</static>
+      <pose>0 2.6 0.015 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>10.0 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="line_bot_outer">
+      <static>true</static>
+      <pose>0 -2.6 0.015 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>10.0 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="line_top_mid">
+      <static>true</static>
+      <pose>0 1.8 0.015 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>10.0 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="line_bot_mid">
+      <static>true</static>
+      <pose>0 -1.8 0.015 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>10.0 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="line_top_inner">
+      <static>true</static>
+      <pose>0 1.0 0.015 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>10.0 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="line_bot_inner">
+      <static>true</static>
+      <pose>0 -1.0 0.015 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>10.0 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_0">
+      <static>true</static>
+      <pose>-5.1361 2.5964 0.015 0 0 3.1940</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_1">
+      <static>true</static>
+      <pose>-5.4067 2.5680 0.015 0 0 3.2987</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_2">
+      <static>true</static>
+      <pose>-5.6729 2.5114 0.015 0 0 3.4034</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_3">
+      <static>true</static>
+      <pose>-5.9318 2.4273 0.015 0 0 3.5081</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_4">
+      <static>true</static>
+      <pose>-6.1804 2.3166 0.015 0 0 3.6128</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_5">
+      <static>true</static>
+      <pose>-6.4161 2.1805 0.015 0 0 3.7176</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_6">
+      <static>true</static>
+      <pose>-6.6362 2.0206 0.015 0 0 3.8223</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_7">
+      <static>true</static>
+      <pose>-6.8385 1.8385 0.015 0 0 3.9270</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_8">
+      <static>true</static>
+      <pose>-7.0206 1.6362 0.015 0 0 4.0317</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_9">
+      <static>true</static>
+      <pose>-7.1805 1.4161 0.015 0 0 4.1364</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_10">
+      <static>true</static>
+      <pose>-7.3166 1.1804 0.015 0 0 4.2412</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_11">
+      <static>true</static>
+      <pose>-7.4273 0.9318 0.015 0 0 4.3459</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_12">
+      <static>true</static>
+      <pose>-7.5114 0.6729 0.015 0 0 4.4506</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_13">
+      <static>true</static>
+      <pose>-7.5680 0.4067 0.015 0 0 4.5553</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_14">
+      <static>true</static>
+      <pose>-7.5964 0.1361 0.015 0 0 4.6600</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_15">
+      <static>true</static>
+      <pose>-7.5964 -0.1361 0.015 0 0 4.7647</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_16">
+      <static>true</static>
+      <pose>-7.5680 -0.4067 0.015 0 0 4.8695</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_17">
+      <static>true</static>
+      <pose>-7.5114 -0.6729 0.015 0 0 4.9742</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_18">
+      <static>true</static>
+      <pose>-7.4273 -0.9318 0.015 0 0 5.0789</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_19">
+      <static>true</static>
+      <pose>-7.3166 -1.1804 0.015 0 0 5.1836</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_20">
+      <static>true</static>
+      <pose>-7.1805 -1.4161 0.015 0 0 5.2883</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_21">
+      <static>true</static>
+      <pose>-7.0206 -1.6362 0.015 0 0 5.3931</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_22">
+      <static>true</static>
+      <pose>-6.8385 -1.8385 0.015 0 0 5.4978</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_23">
+      <static>true</static>
+      <pose>-6.6362 -2.0206 0.015 0 0 5.6025</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_24">
+      <static>true</static>
+      <pose>-6.4161 -2.1805 0.015 0 0 5.7072</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_25">
+      <static>true</static>
+      <pose>-6.1804 -2.3166 0.015 0 0 5.8119</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_26">
+      <static>true</static>
+      <pose>-5.9318 -2.4273 0.015 0 0 5.9167</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_27">
+      <static>true</static>
+      <pose>-5.6729 -2.5114 0.015 0 0 6.0214</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_28">
+      <static>true</static>
+      <pose>-5.4067 -2.5680 0.015 0 0 6.1261</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_outer_29">
+      <static>true</static>
+      <pose>-5.1361 -2.5964 0.015 0 0 6.2308</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_0">
+      <static>true</static>
+      <pose>-5.1130 1.7964 0.015 0 0 3.2044</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_1">
+      <static>true</static>
+      <pose>-5.3373 1.7681 0.015 0 0 3.3301</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_2">
+      <static>true</static>
+      <pose>-5.5562 1.7119 0.015 0 0 3.4558</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_3">
+      <static>true</static>
+      <pose>-5.7664 1.6287 0.015 0 0 3.5814</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_4">
+      <static>true</static>
+      <pose>-5.9645 1.5198 0.015 0 0 3.7071</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_5">
+      <static>true</static>
+      <pose>-6.1474 1.3869 0.015 0 0 3.8327</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_6">
+      <static>true</static>
+      <pose>-6.3121 1.2322 0.015 0 0 3.9584</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_7">
+      <static>true</static>
+      <pose>-6.4562 1.0580 0.015 0 0 4.0841</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_8">
+      <static>true</static>
+      <pose>-6.5774 0.8672 0.015 0 0 4.2097</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_9">
+      <static>true</static>
+      <pose>-6.6736 0.6626 0.015 0 0 4.3354</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_10">
+      <static>true</static>
+      <pose>-6.7434 0.4476 0.015 0 0 4.4611</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_11">
+      <static>true</static>
+      <pose>-6.7858 0.2256 0.015 0 0 4.5867</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_12">
+      <static>true</static>
+      <pose>-6.8000 -0.0000 0.015 0 0 4.7124</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_13">
+      <static>true</static>
+      <pose>-6.7858 -0.2256 0.015 0 0 4.8381</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_14">
+      <static>true</static>
+      <pose>-6.7434 -0.4476 0.015 0 0 4.9637</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_15">
+      <static>true</static>
+      <pose>-6.6736 -0.6626 0.015 0 0 5.0894</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_16">
+      <static>true</static>
+      <pose>-6.5774 -0.8672 0.015 0 0 5.2150</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_17">
+      <static>true</static>
+      <pose>-6.4562 -1.0580 0.015 0 0 5.3407</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_18">
+      <static>true</static>
+      <pose>-6.3121 -1.2322 0.015 0 0 5.4664</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_19">
+      <static>true</static>
+      <pose>-6.1474 -1.3869 0.015 0 0 5.5920</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_20">
+      <static>true</static>
+      <pose>-5.9645 -1.5198 0.015 0 0 5.7177</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_21">
+      <static>true</static>
+      <pose>-5.7664 -1.6287 0.015 0 0 5.8434</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_22">
+      <static>true</static>
+      <pose>-5.5562 -1.7119 0.015 0 0 5.9690</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_23">
+      <static>true</static>
+      <pose>-5.3373 -1.7681 0.015 0 0 6.0947</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_mid_24">
+      <static>true</static>
+      <pose>-5.1130 -1.7964 0.015 0 0 6.2204</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_inner_0">
+      <static>true</static>
+      <pose>-5.0785 0.9969 0.015 0 0 3.2201</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_inner_1">
+      <static>true</static>
+      <pose>-5.2334 0.9724 0.015 0 0 3.3772</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_inner_2">
+      <static>true</static>
+      <pose>-5.3827 0.9239 0.015 0 0 3.5343</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_inner_3">
+      <static>true</static>
+      <pose>-5.5225 0.8526 0.015 0 0 3.6914</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_inner_4">
+      <static>true</static>
+      <pose>-5.6494 0.7604 0.015 0 0 3.8485</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_inner_5">
+      <static>true</static>
+      <pose>-5.7604 0.6494 0.015 0 0 4.0055</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_inner_6">
+      <static>true</static>
+      <pose>-5.8526 0.5225 0.015 0 0 4.1626</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_inner_7">
+      <static>true</static>
+      <pose>-5.9239 0.3827 0.015 0 0 4.3197</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_inner_8">
+      <static>true</static>
+      <pose>-5.9724 0.2334 0.015 0 0 4.4768</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_inner_9">
+      <static>true</static>
+      <pose>-5.9969 0.0785 0.015 0 0 4.6338</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_inner_10">
+      <static>true</static>
+      <pose>-5.9969 -0.0785 0.015 0 0 4.7909</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_inner_11">
+      <static>true</static>
+      <pose>-5.9724 -0.2334 0.015 0 0 4.9480</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_inner_12">
+      <static>true</static>
+      <pose>-5.9239 -0.3827 0.015 0 0 5.1051</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_inner_13">
+      <static>true</static>
+      <pose>-5.8526 -0.5225 0.015 0 0 5.2622</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_inner_14">
+      <static>true</static>
+      <pose>-5.7604 -0.6494 0.015 0 0 5.4192</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_inner_15">
+      <static>true</static>
+      <pose>-5.6494 -0.7604 0.015 0 0 5.5763</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_inner_16">
+      <static>true</static>
+      <pose>-5.5225 -0.8526 0.015 0 0 5.7334</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_inner_17">
+      <static>true</static>
+      <pose>-5.3827 -0.9239 0.015 0 0 5.8905</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_inner_18">
+      <static>true</static>
+      <pose>-5.2334 -0.9724 0.015 0 0 6.0476</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_left_inner_19">
+      <static>true</static>
+      <pose>-5.0785 -0.9969 0.015 0 0 6.2046</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_0">
+      <static>true</static>
+      <pose>5.1361 -2.5964 0.015 0 0 0.0524</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_1">
+      <static>true</static>
+      <pose>5.4067 -2.5680 0.015 0 0 0.1571</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_2">
+      <static>true</static>
+      <pose>5.6729 -2.5114 0.015 0 0 0.2618</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_3">
+      <static>true</static>
+      <pose>5.9318 -2.4273 0.015 0 0 0.3665</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_4">
+      <static>true</static>
+      <pose>6.1804 -2.3166 0.015 0 0 0.4712</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_5">
+      <static>true</static>
+      <pose>6.4161 -2.1805 0.015 0 0 0.5760</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_6">
+      <static>true</static>
+      <pose>6.6362 -2.0206 0.015 0 0 0.6807</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_7">
+      <static>true</static>
+      <pose>6.8385 -1.8385 0.015 0 0 0.7854</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_8">
+      <static>true</static>
+      <pose>7.0206 -1.6362 0.015 0 0 0.8901</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_9">
+      <static>true</static>
+      <pose>7.1805 -1.4161 0.015 0 0 0.9948</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_10">
+      <static>true</static>
+      <pose>7.3166 -1.1804 0.015 0 0 1.0996</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_11">
+      <static>true</static>
+      <pose>7.4273 -0.9318 0.015 0 0 1.2043</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_12">
+      <static>true</static>
+      <pose>7.5114 -0.6729 0.015 0 0 1.3090</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_13">
+      <static>true</static>
+      <pose>7.5680 -0.4067 0.015 0 0 1.4137</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_14">
+      <static>true</static>
+      <pose>7.5964 -0.1361 0.015 0 0 1.5184</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_15">
+      <static>true</static>
+      <pose>7.5964 0.1361 0.015 0 0 1.6232</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_16">
+      <static>true</static>
+      <pose>7.5680 0.4067 0.015 0 0 1.7279</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_17">
+      <static>true</static>
+      <pose>7.5114 0.6729 0.015 0 0 1.8326</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_18">
+      <static>true</static>
+      <pose>7.4273 0.9318 0.015 0 0 1.9373</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_19">
+      <static>true</static>
+      <pose>7.3166 1.1804 0.015 0 0 2.0420</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_20">
+      <static>true</static>
+      <pose>7.1805 1.4161 0.015 0 0 2.1468</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_21">
+      <static>true</static>
+      <pose>7.0206 1.6362 0.015 0 0 2.2515</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_22">
+      <static>true</static>
+      <pose>6.8385 1.8385 0.015 0 0 2.3562</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_23">
+      <static>true</static>
+      <pose>6.6362 2.0206 0.015 0 0 2.4609</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_24">
+      <static>true</static>
+      <pose>6.4161 2.1805 0.015 0 0 2.5656</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_25">
+      <static>true</static>
+      <pose>6.1804 2.3166 0.015 0 0 2.6704</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_26">
+      <static>true</static>
+      <pose>5.9318 2.4273 0.015 0 0 2.7751</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_27">
+      <static>true</static>
+      <pose>5.6729 2.5114 0.015 0 0 2.8798</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_28">
+      <static>true</static>
+      <pose>5.4067 2.5680 0.015 0 0 2.9845</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_outer_29">
+      <static>true</static>
+      <pose>5.1361 2.5964 0.015 0 0 3.0892</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2921 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_0">
+      <static>true</static>
+      <pose>5.1130 -1.7964 0.015 0 0 0.0628</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_1">
+      <static>true</static>
+      <pose>5.3373 -1.7681 0.015 0 0 0.1885</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_2">
+      <static>true</static>
+      <pose>5.5562 -1.7119 0.015 0 0 0.3142</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_3">
+      <static>true</static>
+      <pose>5.7664 -1.6287 0.015 0 0 0.4398</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_4">
+      <static>true</static>
+      <pose>5.9645 -1.5198 0.015 0 0 0.5655</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_5">
+      <static>true</static>
+      <pose>6.1474 -1.3869 0.015 0 0 0.6912</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_6">
+      <static>true</static>
+      <pose>6.3121 -1.2322 0.015 0 0 0.8168</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_7">
+      <static>true</static>
+      <pose>6.4562 -1.0580 0.015 0 0 0.9425</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_8">
+      <static>true</static>
+      <pose>6.5774 -0.8672 0.015 0 0 1.0681</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_9">
+      <static>true</static>
+      <pose>6.6736 -0.6626 0.015 0 0 1.1938</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_10">
+      <static>true</static>
+      <pose>6.7434 -0.4476 0.015 0 0 1.3195</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_11">
+      <static>true</static>
+      <pose>6.7858 -0.2256 0.015 0 0 1.4451</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_12">
+      <static>true</static>
+      <pose>6.8000 0.0000 0.015 0 0 1.5708</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_13">
+      <static>true</static>
+      <pose>6.7858 0.2256 0.015 0 0 1.6965</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_14">
+      <static>true</static>
+      <pose>6.7434 0.4476 0.015 0 0 1.8221</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_15">
+      <static>true</static>
+      <pose>6.6736 0.6626 0.015 0 0 1.9478</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_16">
+      <static>true</static>
+      <pose>6.5774 0.8672 0.015 0 0 2.0735</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_17">
+      <static>true</static>
+      <pose>6.4562 1.0580 0.015 0 0 2.1991</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_18">
+      <static>true</static>
+      <pose>6.3121 1.2322 0.015 0 0 2.3248</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_19">
+      <static>true</static>
+      <pose>6.1474 1.3869 0.015 0 0 2.4504</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_20">
+      <static>true</static>
+      <pose>5.9645 1.5198 0.015 0 0 2.5761</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_21">
+      <static>true</static>
+      <pose>5.7664 1.6287 0.015 0 0 2.7018</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_22">
+      <static>true</static>
+      <pose>5.5562 1.7119 0.015 0 0 2.8274</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_23">
+      <static>true</static>
+      <pose>5.3373 1.7681 0.015 0 0 2.9531</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_mid_24">
+      <static>true</static>
+      <pose>5.1130 1.7964 0.015 0 0 3.0788</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.2460 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_inner_0">
+      <static>true</static>
+      <pose>5.0785 -0.9969 0.015 0 0 0.0785</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_inner_1">
+      <static>true</static>
+      <pose>5.2334 -0.9724 0.015 0 0 0.2356</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_inner_2">
+      <static>true</static>
+      <pose>5.3827 -0.9239 0.015 0 0 0.3927</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_inner_3">
+      <static>true</static>
+      <pose>5.5225 -0.8526 0.015 0 0 0.5498</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_inner_4">
+      <static>true</static>
+      <pose>5.6494 -0.7604 0.015 0 0 0.7069</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_inner_5">
+      <static>true</static>
+      <pose>5.7604 -0.6494 0.015 0 0 0.8639</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_inner_6">
+      <static>true</static>
+      <pose>5.8526 -0.5225 0.015 0 0 1.0210</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_inner_7">
+      <static>true</static>
+      <pose>5.9239 -0.3827 0.015 0 0 1.1781</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_inner_8">
+      <static>true</static>
+      <pose>5.9724 -0.2334 0.015 0 0 1.3352</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_inner_9">
+      <static>true</static>
+      <pose>5.9969 -0.0785 0.015 0 0 1.4923</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_inner_10">
+      <static>true</static>
+      <pose>5.9969 0.0785 0.015 0 0 1.6493</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_inner_11">
+      <static>true</static>
+      <pose>5.9724 0.2334 0.015 0 0 1.8064</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_inner_12">
+      <static>true</static>
+      <pose>5.9239 0.3827 0.015 0 0 1.9635</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_inner_13">
+      <static>true</static>
+      <pose>5.8526 0.5225 0.015 0 0 2.1206</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_inner_14">
+      <static>true</static>
+      <pose>5.7604 0.6494 0.015 0 0 2.2777</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_inner_15">
+      <static>true</static>
+      <pose>5.6494 0.7604 0.015 0 0 2.4347</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_inner_16">
+      <static>true</static>
+      <pose>5.5225 0.8526 0.015 0 0 2.5918</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_inner_17">
+      <static>true</static>
+      <pose>5.3827 0.9239 0.015 0 0 2.7489</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_inner_18">
+      <static>true</static>
+      <pose>5.2334 0.9724 0.015 0 0 2.9060</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="curve_right_inner_19">
+      <static>true</static>
+      <pose>5.0785 0.9969 0.015 0 0 3.0631</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1769 0.1 0.001</size></box></geometry>
+          
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.3 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <gui fullscreen='0'>
+      <camera name='user_camera'>
+        <pose>0 -10 12 0 0.8 1.57</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+    
+    <plugin name="gazebo_ros_state" filename="libgazebo_ros_state.so">
+      <ros>
+        <namespace>/gazebo</namespace>
+        <remapping>model_states:=model_states</remapping>
+        <remapping>link_states:=link_states</remapping>
+      </ros>
+      <update_rate>10.0</update_rate>
+    </plugin>
+
+    <!-- START/FINISH FLAG -->
+    <model name="start_finish_flag">
+      <static>true</static>
+      <pose>2.0 -3.2 0.0 0 0 0</pose>
+      <link name="pole">
+        <visual name="pole_visual">
+          <pose>0 0 1.0 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.03</radius>
+              <length>2.0</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.3 0.3 0.3 1</ambient>
+            <diffuse>0.4 0.4 0.4 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pole_collision">
+          <pose>0 0 1.0 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.03</radius>
+              <length>2.0</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+      
+      <link name="flag">
+        <visual name="flag_visual">
+          <pose>0.3 0 2.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.6 0.01 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Checkered</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+      
+      <!-- Black and white checkered pattern panels -->
+      <link name="flag_panel_1">
+        <visual name="v">
+          <pose>0.3 0 2.15 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 0.02 0.15</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      
+      <link name="flag_panel_2">
+        <visual name="v">
+          <pose>0.45 0 2.15 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 0.02 0.15</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      
+      <link name="flag_panel_3">
+        <visual name="v">
+          <pose>0.3 0 2.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 0.02 0.15</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      
+      <link name="flag_panel_4">
+        <visual name="v">
+          <pose>0.45 0 2.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 0.02 0.15</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      
+      <link name="flag_panel_5">
+        <visual name="v">
+          <pose>0.3 0 1.85 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 0.02 0.15</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      
+      <link name="flag_panel_6">
+        <visual name="v">
+          <pose>0.45 0 1.85 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 0.02 0.15</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      
+      <!-- Base -->
+      <link name="base">
+        <visual name="v">
+          <pose>0 0 0.05 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.15</radius>
+              <length>0.1</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.3 0.3 0.3 1</ambient>
+            <diffuse>0.4 0.4 0.4 1</diffuse>
+          </material>
+        </visual>
+        <collision name="c">
+          <pose>0 0 0.05 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.15</radius>
+              <length>0.1</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+
+  </world>
+</sdf>

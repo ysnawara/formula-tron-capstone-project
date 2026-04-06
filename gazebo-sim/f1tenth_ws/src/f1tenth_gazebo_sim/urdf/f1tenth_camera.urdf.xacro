@@ -1,0 +1,314 @@
+<?xml version="1.0"?>
+<robot name="f1tenth" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Dimensions -->
+  <xacro:property name="wheelbase" value="0.324"/>
+  <xacro:property name="track_width" value="0.22"/>
+  <xacro:property name="wheel_radius" value="0.05"/>
+  <xacro:property name="wheel_width" value="0.04"/>
+
+  <!-- Base footprint (on ground) -->
+  <link name="base_footprint"/>
+
+  <!-- Chassis (GT/Supercar Style - Low Poly Lamborghini/Ferrari Look) -->
+  <link name="base_link">
+    <!-- Main Body (Low wedge shape) -->
+    <visual>
+      <origin xyz="0 0 0.035" rpy="0 0 0"/>
+      <geometry><box size="0.50 0.18 0.05"/></geometry>
+      <material name="orange"><color rgba="1.0 0.4 0.0 1"/></material>
+    </visual>
+    
+    <!-- Cabin/Roof (Sleek bubble) -->
+    <visual>
+      <origin xyz="-0.05 0 0.075" rpy="0 0 0"/>
+      <geometry><box size="0.18 0.14 0.04"/></geometry>
+      <material name="dark_glass"><color rgba="0.1 0.1 0.15 0.9"/></material>
+    </visual>
+
+    <!-- Hood (Sloped front) -->
+    <visual>
+      <origin xyz="0.18 0 0.045" rpy="0 -0.15 0"/>
+      <geometry><box size="0.20 0.16 0.03"/></geometry>
+      <material name="orange"/>
+    </visual>
+
+    <!-- Rear Deck/Engine Cover -->
+    <visual>
+      <origin xyz="-0.18 0 0.055" rpy="0 0.1 0"/>
+      <geometry><box size="0.15 0.16 0.04"/></geometry>
+      <material name="orange"/>
+    </visual>
+
+    <!-- Rear Spoiler -->
+    <visual>
+      <origin xyz="-0.26 0 0.09" rpy="0 0 0"/>
+      <geometry><box size="0.02 0.22 0.03"/></geometry>
+      <material name="black"><color rgba="0.1 0.1 0.1 1"/></material>
+    </visual>
+    <!-- Spoiler Stands -->
+    <visual>
+      <origin xyz="-0.26 0.08 0.07" rpy="0 0 0"/>
+      <geometry><box size="0.015 0.015 0.04"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.26 -0.08 0.07" rpy="0 0 0"/>
+      <geometry><box size="0.015 0.015 0.04"/></geometry>
+      <material name="black"/>
+    </visual>
+
+    <!-- Front Splitter -->
+    <visual>
+      <origin xyz="0.27 0 0.015" rpy="0 0 0"/>
+      <geometry><box size="0.04 0.20 0.01"/></geometry>
+      <material name="black"/>
+    </visual>
+
+    <!-- Side Skirts -->
+    <visual>
+      <origin xyz="0 0.095 0.02" rpy="0 0 0"/>
+      <geometry><box size="0.40 0.02 0.02"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.095 0.02" rpy="0 0 0"/>
+      <geometry><box size="0.40 0.02 0.02"/></geometry>
+      <material name="black"/>
+    </visual>
+
+    <!-- Headlights -->
+    <visual>
+      <origin xyz="0.26 0.06 0.04" rpy="0 0 0"/>
+      <geometry><box size="0.02 0.03 0.015"/></geometry>
+      <material name="white"><color rgba="1.0 1.0 0.9 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.26 -0.06 0.04" rpy="0 0 0"/>
+      <geometry><box size="0.02 0.03 0.015"/></geometry>
+      <material name="white"/>
+    </visual>
+
+    <!-- Taillights -->
+    <visual>
+      <origin xyz="-0.26 0.06 0.045" rpy="0 0 0"/>
+      <geometry><box size="0.01 0.04 0.02"/></geometry>
+      <material name="red_light"><color rgba="1.0 0.0 0.0 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.26 -0.06 0.045" rpy="0 0 0"/>
+      <geometry><box size="0.01 0.04 0.02"/></geometry>
+      <material name="red_light"/>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0.04" rpy="0 0 0"/>
+      <geometry><box size="0.50 0.20 0.08"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="3.5"/>
+      <origin xyz="0 0 0.04"/>
+      <inertia ixx="0.04" ixy="0" ixz="0" iyy="0.06" iyz="0" izz="0.08"/>
+    </inertial>
+  </link>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 ${wheel_radius}" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="base_link">
+    <material>Gazebo/Orange</material>
+  </gazebo>
+
+  <!-- ========== REAR WHEELS (Wide Racing Tires) ========== -->
+  <link name="rear_left_wheel">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="${wheel_radius}" length="${wheel_width * 1.5}"/></geometry>
+      <material name="tire"><color rgba="0.15 0.15 0.15 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="${wheel_radius}" length="${wheel_width * 1.5}"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="0.3"/>
+      <inertia ixx="0.0003" ixy="0" ixz="0" iyy="0.0003" iyz="0" izz="0.0005"/>
+    </inertial>
+  </link>
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="rear_left_wheel"/>
+    <origin xyz="${-wheelbase/2} ${track_width/2 + 0.01} 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+  <gazebo reference="rear_left_wheel">
+    <material>Gazebo/DarkGrey</material>
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
+  </gazebo>
+
+  <link name="rear_right_wheel">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="${wheel_radius}" length="${wheel_width * 1.5}"/></geometry>
+      <material name="tire"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="${wheel_radius}" length="${wheel_width * 1.5}"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="0.3"/>
+      <inertia ixx="0.0003" ixy="0" ixz="0" iyy="0.0003" iyz="0" izz="0.0005"/>
+    </inertial>
+  </link>
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="rear_right_wheel"/>
+    <origin xyz="${-wheelbase/2} ${-track_width/2 - 0.01} 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+  <gazebo reference="rear_right_wheel">
+    <material>Gazebo/DarkGrey</material>
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
+  </gazebo>
+
+  <!-- ========== FRONT WHEELS (Slightly Smaller) ========== -->
+  <link name="front_left_wheel">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="${wheel_radius * 0.9}" length="${wheel_width * 1.2}"/></geometry>
+      <material name="tire"/>
+    </visual>
+    <collision>
+      <geometry><sphere radius="${wheel_radius * 0.8}"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+  </link>
+  <joint name="front_left_wheel_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_left_wheel"/>
+    <origin xyz="${wheelbase/2} ${track_width/2 + 0.01} ${-wheel_radius * 0.1}" rpy="0 0 0"/>
+  </joint>
+  <gazebo reference="front_left_wheel">
+    <material>Gazebo/DarkGrey</material>
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+  </gazebo>
+
+  <link name="front_right_wheel">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="${wheel_radius * 0.9}" length="${wheel_width * 1.2}"/></geometry>
+      <material name="tire"/>
+    </visual>
+    <collision>
+      <geometry><sphere radius="${wheel_radius * 0.8}"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+  </link>
+  <joint name="front_right_wheel_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_right_wheel"/>
+    <origin xyz="${wheelbase/2} ${-track_width/2 - 0.01} ${-wheel_radius * 0.1}" rpy="0 0 0"/>
+  </joint>
+  <gazebo reference="front_right_wheel">
+    <material>Gazebo/DarkGrey</material>
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+  </gazebo>
+
+  <!-- ========== CAMERA ========== -->
+  <!-- Camera Mount Pole (connects roof to camera) -->
+  <link name="camera_pole">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.008" length="0.18"/></geometry>
+      <material name="chrome"><color rgba="0.7 0.7 0.75 1"/></material>
+    </visual>
+  </link>
+  
+  <joint name="camera_pole_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_pole"/>
+    <!-- Pole stands vertically from cabin roof -->
+    <origin xyz="0.0 0 0.18" rpy="0 0 0"/>
+  </joint>
+  
+  <link name="camera_link">
+    <visual>
+      <geometry><box size="0.02 0.05 0.02"/></geometry>
+      <material name="blue"><color rgba="0.1 0.1 0.8 1"/></material>
+    </visual>
+    <inertial>
+      <mass value="0.05"/>
+      <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001"/>
+    </inertial>
+  </link>
+  
+  <joint name="camera_joint" type="fixed">
+    <parent link="camera_pole"/>
+    <child link="camera_link"/>
+    <!-- Camera at top of pole, centered, tilted down only -->
+    <origin xyz="0.02 0 0.10" rpy="0 0.35 0"/>
+  </joint>
+  
+  <gazebo reference="camera_link">
+    <material>Gazebo/Blue</material>
+    <sensor type="camera" name="front_camera">
+      <always_on>true</always_on>
+      <update_rate>30.0</update_rate>
+      <camera>
+        <!-- Wider FOV for better track visibility -->
+        <horizontal_fov>1.92</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip><near>0.1</near><far>50</far></clip>
+      </camera>
+      <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
+        <ros>
+          <!-- Publish on the original/expected topic names -->
+          <remapping>image_raw:=/front_camera/image_raw</remapping>
+          <remapping>camera_info:=/front_camera/camera_info</remapping>
+        </ros>
+        <frame_name>camera_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <!-- ========== DIFFERENTIAL DRIVE ========== -->
+  <gazebo>
+    <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
+      <ros>
+        <remapping>cmd_vel:=/cmd_vel</remapping>
+        <remapping>odom:=/odom</remapping>
+      </ros>
+      <update_rate>100</update_rate>
+      <left_joint>rear_left_wheel_joint</left_joint>
+      <right_joint>rear_right_wheel_joint</right_joint>
+      <wheel_separation>${track_width}</wheel_separation>
+      <wheel_diameter>${wheel_radius * 2}</wheel_diameter>
+      <max_wheel_torque>100</max_wheel_torque>
+      <max_wheel_acceleration>5.0</max_wheel_acceleration>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+      <publish_wheel_tf>false</publish_wheel_tf>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+    </plugin>
+  </gazebo>
+
+</robot>
