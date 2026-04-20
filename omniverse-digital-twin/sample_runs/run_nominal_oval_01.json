@@ -1,0 +1,1313 @@
+{
+  "run_id": "run_nominal_oval_01",
+  "control_mode": "MPC",
+  "ci_run_id": "ci-2026-04-02-main-282",
+  "metadata": {
+    "track": "oval_track_simple (10m straights, R=1.4m turns)",
+    "target_hz": 30
+  },
+  "planned_path": [
+    [
+      -5.0,
+      -1.4
+    ],
+    [
+      -4.8189,
+      -1.4
+    ],
+    [
+      -4.6378,
+      -1.4
+    ],
+    [
+      -4.4567,
+      -1.4
+    ],
+    [
+      -4.2756,
+      -1.4
+    ],
+    [
+      -4.0945,
+      -1.4
+    ],
+    [
+      -3.9133,
+      -1.4
+    ],
+    [
+      -3.7322,
+      -1.4
+    ],
+    [
+      -3.5511,
+      -1.4
+    ],
+    [
+      -3.37,
+      -1.4
+    ],
+    [
+      -3.1889,
+      -1.4
+    ],
+    [
+      -3.0078,
+      -1.4
+    ],
+    [
+      -2.8267,
+      -1.4
+    ],
+    [
+      -2.6456,
+      -1.4
+    ],
+    [
+      -2.4645,
+      -1.4
+    ],
+    [
+      -2.2834,
+      -1.4
+    ],
+    [
+      -2.1022,
+      -1.4
+    ],
+    [
+      -1.9211,
+      -1.4
+    ],
+    [
+      -1.74,
+      -1.4
+    ],
+    [
+      -1.5589,
+      -1.4
+    ],
+    [
+      -1.3778,
+      -1.4
+    ],
+    [
+      -1.1967,
+      -1.4
+    ],
+    [
+      -1.0156,
+      -1.4
+    ],
+    [
+      -0.8345,
+      -1.4
+    ],
+    [
+      -0.6534,
+      -1.4
+    ],
+    [
+      -0.4723,
+      -1.4
+    ],
+    [
+      -0.2911,
+      -1.4
+    ],
+    [
+      -0.11,
+      -1.4
+    ],
+    [
+      0.0711,
+      -1.4
+    ],
+    [
+      0.2522,
+      -1.4
+    ],
+    [
+      0.4333,
+      -1.4
+    ],
+    [
+      0.6144,
+      -1.4
+    ],
+    [
+      0.7955,
+      -1.4
+    ],
+    [
+      0.9766,
+      -1.4
+    ],
+    [
+      1.1577,
+      -1.4
+    ],
+    [
+      1.3388,
+      -1.4
+    ],
+    [
+      1.52,
+      -1.4
+    ],
+    [
+      1.7011,
+      -1.4
+    ],
+    [
+      1.8822,
+      -1.4
+    ],
+    [
+      2.0633,
+      -1.4
+    ],
+    [
+      2.2444,
+      -1.4
+    ],
+    [
+      2.4255,
+      -1.4
+    ],
+    [
+      2.6066,
+      -1.4
+    ],
+    [
+      2.7877,
+      -1.4
+    ],
+    [
+      2.9688,
+      -1.4
+    ],
+    [
+      3.1499,
+      -1.4
+    ],
+    [
+      3.3311,
+      -1.4
+    ],
+    [
+      3.5122,
+      -1.4
+    ],
+    [
+      3.6933,
+      -1.4
+    ],
+    [
+      3.8744,
+      -1.4
+    ],
+    [
+      4.0555,
+      -1.4
+    ],
+    [
+      4.2366,
+      -1.4
+    ],
+    [
+      4.4177,
+      -1.4
+    ],
+    [
+      4.5988,
+      -1.4
+    ],
+    [
+      4.7799,
+      -1.4
+    ],
+    [
+      4.961,
+      -1.4
+    ],
+    [
+      5.1419,
+      -1.3928
+    ],
+    [
+      5.3204,
+      -1.3628
+    ],
+    [
+      5.4935,
+      -1.3101
+    ],
+    [
+      5.6584,
+      -1.2355
+    ],
+    [
+      5.8123,
+      -1.1402
+    ],
+    [
+      5.9526,
+      -1.0259
+    ],
+    [
+      6.077,
+      -0.8945
+    ],
+    [
+      6.1834,
+      -0.7481
+    ],
+    [
+      6.27,
+      -0.5891
+    ],
+    [
+      6.3354,
+      -0.4204
+    ],
+    [
+      6.3785,
+      -0.2446
+    ],
+    [
+      6.3985,
+      -0.0647
+    ],
+    [
+      6.3952,
+      0.1162
+    ],
+    [
+      6.3685,
+      0.2952
+    ],
+    [
+      6.319,
+      0.4693
+    ],
+    [
+      6.2474,
+      0.6355
+    ],
+    [
+      6.155,
+      0.7912
+    ],
+    [
+      6.0433,
+      0.9335
+    ],
+    [
+      5.9142,
+      1.0603
+    ],
+    [
+      5.7697,
+      1.1694
+    ],
+    [
+      5.6124,
+      1.2589
+    ],
+    [
+      5.4449,
+      1.3274
+    ],
+    [
+      5.27,
+      1.3737
+    ],
+    [
+      5.0905,
+      1.3971
+    ],
+    [
+      4.9094,
+      1.4
+    ],
+    [
+      4.7283,
+      1.4
+    ],
+    [
+      4.5472,
+      1.4
+    ],
+    [
+      4.3661,
+      1.4
+    ],
+    [
+      4.185,
+      1.4
+    ],
+    [
+      4.0039,
+      1.4
+    ],
+    [
+      3.8228,
+      1.4
+    ],
+    [
+      3.6417,
+      1.4
+    ],
+    [
+      3.4606,
+      1.4
+    ],
+    [
+      3.2795,
+      1.4
+    ],
+    [
+      3.0983,
+      1.4
+    ],
+    [
+      2.9172,
+      1.4
+    ],
+    [
+      2.7361,
+      1.4
+    ],
+    [
+      2.555,
+      1.4
+    ],
+    [
+      2.3739,
+      1.4
+    ],
+    [
+      2.1928,
+      1.4
+    ],
+    [
+      2.0117,
+      1.4
+    ],
+    [
+      1.8306,
+      1.4
+    ],
+    [
+      1.6495,
+      1.4
+    ],
+    [
+      1.4684,
+      1.4
+    ],
+    [
+      1.2872,
+      1.4
+    ],
+    [
+      1.1061,
+      1.4
+    ],
+    [
+      0.925,
+      1.4
+    ],
+    [
+      0.7439,
+      1.4
+    ],
+    [
+      0.5628,
+      1.4
+    ],
+    [
+      0.3817,
+      1.4
+    ],
+    [
+      0.2006,
+      1.4
+    ],
+    [
+      0.0195,
+      1.4
+    ],
+    [
+      -0.1616,
+      1.4
+    ],
+    [
+      -0.3427,
+      1.4
+    ],
+    [
+      -0.5238,
+      1.4
+    ],
+    [
+      -0.705,
+      1.4
+    ],
+    [
+      -0.8861,
+      1.4
+    ],
+    [
+      -1.0672,
+      1.4
+    ],
+    [
+      -1.2483,
+      1.4
+    ],
+    [
+      -1.4294,
+      1.4
+    ],
+    [
+      -1.6105,
+      1.4
+    ],
+    [
+      -1.7916,
+      1.4
+    ],
+    [
+      -1.9727,
+      1.4
+    ],
+    [
+      -2.1538,
+      1.4
+    ],
+    [
+      -2.3349,
+      1.4
+    ],
+    [
+      -2.5161,
+      1.4
+    ],
+    [
+      -2.6972,
+      1.4
+    ],
+    [
+      -2.8783,
+      1.4
+    ],
+    [
+      -3.0594,
+      1.4
+    ],
+    [
+      -3.2405,
+      1.4
+    ],
+    [
+      -3.4216,
+      1.4
+    ],
+    [
+      -3.6027,
+      1.4
+    ],
+    [
+      -3.7838,
+      1.4
+    ],
+    [
+      -3.9649,
+      1.4
+    ],
+    [
+      -4.146,
+      1.4
+    ],
+    [
+      -4.3272,
+      1.4
+    ],
+    [
+      -4.5083,
+      1.4
+    ],
+    [
+      -4.6894,
+      1.4
+    ],
+    [
+      -4.8705,
+      1.4
+    ],
+    [
+      -5.0516,
+      1.399
+    ],
+    [
+      -5.2316,
+      1.3807
+    ],
+    [
+      -5.4078,
+      1.3393
+    ],
+    [
+      -5.5772,
+      1.2755
+    ],
+    [
+      -5.7369,
+      1.1904
+    ],
+    [
+      -5.8843,
+      1.0854
+    ],
+    [
+      -6.0169,
+      0.9622
+    ],
+    [
+      -6.1326,
+      0.823
+    ],
+    [
+      -6.2293,
+      0.67
+    ],
+    [
+      -6.3054,
+      0.5058
+    ],
+    [
+      -6.3598,
+      0.3332
+    ],
+    [
+      -6.3914,
+      0.155
+    ],
+    [
+      -6.3998,
+      -0.0258
+    ],
+    [
+      -6.3847,
+      -0.2062
+    ],
+    [
+      -6.3466,
+      -0.3831
+    ],
+    [
+      -6.2859,
+      -0.5536
+    ],
+    [
+      -6.2037,
+      -0.7148
+    ],
+    [
+      -6.1015,
+      -0.8642
+    ],
+    [
+      -5.9808,
+      -0.999
+    ],
+    [
+      -5.8437,
+      -1.1172
+    ],
+    [
+      -5.6925,
+      -1.2167
+    ],
+    [
+      -5.5298,
+      -1.2959
+    ],
+    [
+      -5.3582,
+      -1.3534
+    ],
+    [
+      -5.1806,
+      -1.3883
+    ],
+    [
+      -5.0,
+      -1.4
+    ]
+  ],
+  "frames": [
+    {
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "x_m": -1.8,
+      "y_m": -1.4,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 12.6,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 1,
+      "timestamp_s": 0.0333,
+      "x_m": -1.3119,
+      "y_m": -1.3912,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 13.1,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 2,
+      "timestamp_s": 0.0667,
+      "x_m": -0.8238,
+      "y_m": -1.3833,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 13.55,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 3,
+      "timestamp_s": 0.1,
+      "x_m": -0.3358,
+      "y_m": -1.3771,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 13.91,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 4,
+      "timestamp_s": 0.1333,
+      "x_m": 0.1523,
+      "y_m": -1.3732,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 14.13,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 5,
+      "timestamp_s": 0.1667,
+      "x_m": 0.6404,
+      "y_m": -1.372,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 14.2,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 6,
+      "timestamp_s": 0.2,
+      "x_m": 1.1285,
+      "y_m": -1.3737,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 14.11,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 7,
+      "timestamp_s": 0.2333,
+      "x_m": 1.6165,
+      "y_m": -1.378,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 13.86,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 8,
+      "timestamp_s": 0.2667,
+      "x_m": 2.1046,
+      "y_m": -1.3845,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 13.48,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 9,
+      "timestamp_s": 0.3,
+      "x_m": 2.5927,
+      "y_m": -1.3926,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 13.02,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 10,
+      "timestamp_s": 0.3333,
+      "x_m": 3.0808,
+      "y_m": -1.4015,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 12.51,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 11,
+      "timestamp_s": 0.3667,
+      "x_m": 3.5688,
+      "y_m": -1.4102,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 12.02,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 12,
+      "timestamp_s": 0.4,
+      "x_m": 4.0569,
+      "y_m": -1.4179,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 11.58,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 13,
+      "timestamp_s": 0.4333,
+      "x_m": 4.545,
+      "y_m": -1.4237,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 11.24,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 14,
+      "timestamp_s": 0.4667,
+      "x_m": 5.0337,
+      "y_m": -1.4268,
+      "yaw_rad": 0.0236,
+      "speed_mps": 1.55,
+      "steering_rad": 0.2274,
+      "latency_ms": 11.05,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 15,
+      "timestamp_s": 0.5,
+      "x_m": 5.5193,
+      "y_m": -1.3301,
+      "yaw_rad": 0.3722,
+      "speed_mps": 1.55,
+      "steering_rad": 0.2274,
+      "latency_ms": 11.01,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 16,
+      "timestamp_s": 0.5333,
+      "x_m": 5.9411,
+      "y_m": -1.0711,
+      "yaw_rad": 0.7209,
+      "speed_mps": 1.55,
+      "steering_rad": 0.2274,
+      "latency_ms": 11.13,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 17,
+      "timestamp_s": 0.5667,
+      "x_m": 6.2462,
+      "y_m": -0.6829,
+      "yaw_rad": 1.0695,
+      "speed_mps": 1.55,
+      "steering_rad": 0.2274,
+      "latency_ms": 11.4,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 18,
+      "timestamp_s": 0.6,
+      "x_m": 6.3978,
+      "y_m": -0.2151,
+      "yaw_rad": 1.4181,
+      "speed_mps": 1.55,
+      "steering_rad": 0.2274,
+      "latency_ms": 11.79,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 19,
+      "timestamp_s": 0.6333,
+      "x_m": 6.379,
+      "y_m": 0.2737,
+      "yaw_rad": 1.7667,
+      "speed_mps": 1.55,
+      "steering_rad": 0.2274,
+      "latency_ms": 12.26,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 20,
+      "timestamp_s": 0.6667,
+      "x_m": 6.1949,
+      "y_m": 0.7237,
+      "yaw_rad": 2.1154,
+      "speed_mps": 1.55,
+      "steering_rad": 0.2274,
+      "latency_ms": 12.77,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 21,
+      "timestamp_s": 0.7,
+      "x_m": 5.8704,
+      "y_m": 1.0817,
+      "yaw_rad": 2.464,
+      "speed_mps": 1.55,
+      "steering_rad": 0.2274,
+      "latency_ms": 13.26,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 22,
+      "timestamp_s": 0.7333,
+      "x_m": 5.4462,
+      "y_m": 1.3069,
+      "yaw_rad": 2.8126,
+      "speed_mps": 1.55,
+      "steering_rad": 0.2274,
+      "latency_ms": 13.69,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 23,
+      "timestamp_s": 0.7667,
+      "x_m": 4.9725,
+      "y_m": 1.3755,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 14.0,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 24,
+      "timestamp_s": 0.8,
+      "x_m": 4.4844,
+      "y_m": 1.3725,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 14.17,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 25,
+      "timestamp_s": 0.8333,
+      "x_m": 3.9963,
+      "y_m": 1.3722,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 14.19,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 26,
+      "timestamp_s": 0.8667,
+      "x_m": 3.5083,
+      "y_m": 1.3748,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 14.04,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 27,
+      "timestamp_s": 0.9,
+      "x_m": 3.0202,
+      "y_m": 1.3799,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 13.75,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 28,
+      "timestamp_s": 0.9333,
+      "x_m": 2.5321,
+      "y_m": 1.3871,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 13.34,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 29,
+      "timestamp_s": 0.9667,
+      "x_m": 2.044,
+      "y_m": 1.3955,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 12.85,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 30,
+      "timestamp_s": 1.0,
+      "x_m": 1.556,
+      "y_m": 1.4045,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 12.35,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 31,
+      "timestamp_s": 1.0333,
+      "x_m": 1.0679,
+      "y_m": 1.4129,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 11.86,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 32,
+      "timestamp_s": 1.0667,
+      "x_m": 0.5798,
+      "y_m": 1.4201,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 11.45,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 33,
+      "timestamp_s": 1.1,
+      "x_m": 0.0917,
+      "y_m": 1.4252,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 11.16,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 34,
+      "timestamp_s": 1.1333,
+      "x_m": -0.3963,
+      "y_m": 1.4278,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 11.01,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 35,
+      "timestamp_s": 1.1667,
+      "x_m": -0.8844,
+      "y_m": 1.4275,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 11.03,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 36,
+      "timestamp_s": 1.2,
+      "x_m": -1.3725,
+      "y_m": 1.4245,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 11.2,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 37,
+      "timestamp_s": 1.2333,
+      "x_m": -1.8606,
+      "y_m": 1.419,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 11.51,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 38,
+      "timestamp_s": 1.2667,
+      "x_m": -2.3486,
+      "y_m": 1.4116,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 11.94,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 39,
+      "timestamp_s": 1.3,
+      "x_m": -2.8367,
+      "y_m": 1.403,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 12.43,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 40,
+      "timestamp_s": 1.3333,
+      "x_m": -3.3248,
+      "y_m": 1.3941,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 12.94,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 41,
+      "timestamp_s": 1.3667,
+      "x_m": -3.8129,
+      "y_m": 1.3858,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 13.41,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 42,
+      "timestamp_s": 1.4,
+      "x_m": -4.3009,
+      "y_m": 1.3789,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 13.8,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 43,
+      "timestamp_s": 1.4333,
+      "x_m": -4.789,
+      "y_m": 1.3742,
+      "yaw_rad": 3.1416,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 14.07,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 44,
+      "timestamp_s": 1.4667,
+      "x_m": -5.2698,
+      "y_m": 1.3453,
+      "yaw_rad": 3.3395,
+      "speed_mps": 1.55,
+      "steering_rad": 0.2274,
+      "latency_ms": 14.19,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 45,
+      "timestamp_s": 1.5,
+      "x_m": -5.7135,
+      "y_m": 1.1728,
+      "yaw_rad": 3.6881,
+      "speed_mps": 1.55,
+      "steering_rad": 0.2274,
+      "latency_ms": 14.15,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 46,
+      "timestamp_s": 1.5333,
+      "x_m": -6.0739,
+      "y_m": 0.8607,
+      "yaw_rad": 4.0368,
+      "speed_mps": 1.55,
+      "steering_rad": 0.2274,
+      "latency_ms": 13.96,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 47,
+      "timestamp_s": 1.5667,
+      "x_m": -6.3089,
+      "y_m": 0.4439,
+      "yaw_rad": 4.3854,
+      "speed_mps": 1.55,
+      "steering_rad": 0.2274,
+      "latency_ms": 13.62,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 48,
+      "timestamp_s": 1.6,
+      "x_m": -6.3895,
+      "y_m": -0.0301,
+      "yaw_rad": 4.734,
+      "speed_mps": 1.55,
+      "steering_rad": 0.2274,
+      "latency_ms": 13.18,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 49,
+      "timestamp_s": 1.6333,
+      "x_m": -6.3037,
+      "y_m": -0.5061,
+      "yaw_rad": 5.0826,
+      "speed_mps": 1.55,
+      "steering_rad": 0.2274,
+      "latency_ms": 12.69,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 50,
+      "timestamp_s": 1.6667,
+      "x_m": -6.0591,
+      "y_m": -0.9268,
+      "yaw_rad": 5.4313,
+      "speed_mps": 1.55,
+      "steering_rad": 0.2274,
+      "latency_ms": 12.18,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 51,
+      "timestamp_s": 1.7,
+      "x_m": -5.6827,
+      "y_m": -1.24,
+      "yaw_rad": 5.7799,
+      "speed_mps": 1.55,
+      "steering_rad": 0.2274,
+      "latency_ms": 11.72,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 52,
+      "timestamp_s": 1.7333,
+      "x_m": -5.2191,
+      "y_m": -1.405,
+      "yaw_rad": 6.1285,
+      "speed_mps": 1.55,
+      "steering_rad": 0.2274,
+      "latency_ms": 11.34,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 53,
+      "timestamp_s": 1.7667,
+      "x_m": -4.7285,
+      "y_m": -1.4263,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 11.09,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 54,
+      "timestamp_s": 1.8,
+      "x_m": -4.2404,
+      "y_m": -1.428,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 11.0,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 55,
+      "timestamp_s": 1.8333,
+      "x_m": -3.7523,
+      "y_m": -1.4268,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 11.07,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 56,
+      "timestamp_s": 1.8667,
+      "x_m": -3.2642,
+      "y_m": -1.4229,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 11.29,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 57,
+      "timestamp_s": 1.9,
+      "x_m": -2.7762,
+      "y_m": -1.4167,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 11.65,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 58,
+      "timestamp_s": 1.9333,
+      "x_m": -2.2881,
+      "y_m": -1.4088,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 12.1,
+      "safety_state": "OK"
+    },
+    {
+      "frame_index": 59,
+      "timestamp_s": 1.9667,
+      "x_m": -1.8,
+      "y_m": -1.4,
+      "yaw_rad": 0.0,
+      "speed_mps": 2.15,
+      "steering_rad": 0.0,
+      "latency_ms": 12.6,
+      "safety_state": "OK"
+    }
+  ]
+}

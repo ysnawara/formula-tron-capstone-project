@@ -16,7 +16,7 @@ McMaster Mechatronics Capstone 2025–2026 · Group 6
 
 Formula-Tron is a real-time vision-based autonomous racing system built for the [F1TENTH](https://f1tenth.org/) 1/10th-scale platform. It uses an onboard Intel RealSense D435i camera to detect track boundaries via HSV filtering and polynomial fitting, then drives the car using either classical PD control or nonlinear Model Predictive Control (MPC). The system is built on ROS 2 and ships with a full-featured PyQt5 control GUI for live tuning, telemetry, and manual override.
 
-A parallel [Gazebo simulation](#gazebo-simulation) allows full algorithm development and testing without hardware.
+A parallel [Gazebo simulation](#gazebo-simulation) allows full algorithm development and testing without hardware, and an [NVIDIA Omniverse digital twin](#nvidia-omniverse-digital-twin) mirrors live vehicle telemetry and replays logged runs in OpenUSD alongside CI requirement status.
 
 ## System Architecture
 
@@ -60,7 +60,8 @@ Camera (RealSense D435i)
 | Vision | OpenCV (HSV filtering, BEV transform, polynomial fitting) |
 | MPC Solver | CasADi + IPOPT |
 | Control GUI | PyQt5 + pyqtgraph |
-| Language | Python 3 |
+| Digital Twin | NVIDIA Omniverse Kit, OpenUSD, FastAPI |
+| Languages | Python 3, C++17 |
 
 ## Control Modes
 
@@ -102,6 +103,12 @@ formula-tron-capstone-project/
 │           ├── f1tenth_gazebo_sim/         # Gazebo world, URDF, vision PD node
 │           └── formula_tron/              # Sim-adapted package + VESC bridge
 │
+├── omniverse-digital-twin/            # NVIDIA Omniverse Kit extension & OpenUSD twin
+│   ├── exts/formula_tron.digital_twin/    # URDF->OpenUSD loader, live mirror & omni.ui panel
+│   ├── ros2_telemetry_ws/                 # C++17 ROS 2 compact UDP telemetry streamer
+│   ├── ci_results_api/                    # FastAPI REST service (24 requirements / 282 tests)
+│   └── tests/                             # pytest suite for USD stage, replay & CI API
+│
 └── README.md
 ```
 
@@ -137,6 +144,18 @@ cd gazebo-sim
 On Windows, double-click `gazebo-sim/RUN_Simulation.bat` to launch via WSL2.
 
 See [`gazebo-sim/README.md`](gazebo-sim/README.md) for setup details.
+
+### NVIDIA Omniverse Digital Twin
+
+`omniverse-digital-twin/` provides an Omniverse Kit extension (`formula_tron.digital_twin`), a C++17 ROS 2 telemetry streamer (`formula_tron_telemetry_cpp`), and a FastAPI CI traceability service (`ci_results_api`). It loads `f1tenth_camera.urdf.xacro` onto an OpenUSD stage, mirrors live pose/steering/speed over 52-byte CRC-32 UDP packets, replays logged test runs with planned-vs-driven `BasisCurves` overlays, flags latency (`>33.3 ms`) and tracking (`>0.12 m`) violations, and displays `pytest` status across all 24 requirements.
+
+```bash
+cd omniverse-digital-twin
+pip install -r requirements.txt
+pytest
+```
+
+See [`omniverse-digital-twin/README.md`](omniverse-digital-twin/README.md) for Kit extension setup and C++ ROS 2 build instructions.
 
 ## Controls
 

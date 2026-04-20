@@ -1,0 +1,23 @@
+[package]
+version = "0.1.0"
+title = "Formula-Tron Digital Twin"
+description = "NVIDIA Omniverse Kit extension that loads the Formula-Tron F1TENTH URDF into OpenUSD, mirrors live C++ ROS 2 telemetry, replays logged test runs with planned/driven path overlays, and surfaces 24-requirement pytest CI results."
+authors = ["Formula-Tron Team"]
+repository = "https://github.com/ysnawara/formula-tron-capstone-project"
+category = "Simulation"
+keywords = ["omniverse", "openusd", "ros2", "f1tenth", "digital-twin", "robotics"]
+
+[dependencies]
+"omni.usd" = {}
+"omni.ui" = {}
+"omni.kit.uiapp" = {}
+
+[[python.module]]
+name = "formula_tron.digital_twin"
+
+[settings.exts."formula_tron.digital_twin"]
+udp_host = "0.0.0.0"
+udp_port = 9870
+ci_api_base_url = "http://127.0.0.1:8088"
+latency_budget_ms = 33.3
+tracking_error_limit_m = 0.12
